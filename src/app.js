@@ -422,7 +422,17 @@
   }
   function focusReaderMessage(index){
     const node=e.detail.querySelector(`[data-reader-index="${index}"]`);
-    if(node){node.focus({preventScroll:true});node.scrollIntoView({block:'center',behavior:'auto'});}
+    if(!node)return;
+    // WebKit can shift its scroll offset after content-visibility auto estimates resolve.
+    // Reveal only the focused message, never all 700, and align again after one frame.
+    const sourceGeneration=generation, sourceSelected=selected, sourcePage=readerPage;
+    node.focus({preventScroll:true});node.scrollIntoView({block:'center',behavior:'auto'});
+    // Keep immediate focus/scroll usable in browser-like test shims without RAF.
+    if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>{
+      if(node.isConnected&&document.activeElement===node&&generation===sourceGeneration&&
+         selected===sourceSelected&&readerPage===sourcePage)
+        node.scrollIntoView({block:'center',behavior:'auto'});
+    });
   }
   function jumpToReaderMessage(){
     const c=readerMessageForSelected();if(!c)return;

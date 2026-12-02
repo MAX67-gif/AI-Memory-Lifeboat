@@ -139,6 +139,8 @@
 
 /* R28: skip expensive layout for offscreen long-text message cards. DOM/text unchanged. */
 .conversation-detail .message{content-visibility:auto;contain-intrinsic-size:auto 160px}
+/* R29 WebKit focus parity: a targeted message must be readable when a lazy estimate shifts scroll. */
+.conversation-detail .message:focus{content-visibility:visible;contain-intrinsic-size:none}
 @media print{.conversation-detail .message{content-visibility:visible}}
 
 

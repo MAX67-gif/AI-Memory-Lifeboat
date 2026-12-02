@@ -1,4 +1,5 @@
 ## v0.11.5 — R29 (2026-12-03; new release subject to real GitHub PR/main/Release validation)
+- R29 WebKit real RED: retained DOM text with focused message offscreen and empty rendered innerText; reveal ONLY focused card and re-align after a bounded frame, preserving all other offscreen lazy layout.
 - R29 WebKit follow-up distinguishes DOM `textContent` from computed `innerText`, focus and scroll geometry; preserves strict failure until behavior is explained.
 - R29 cross-engine CI records bounded Python traceback on otherwise empty WebKit AssertionError; preserves failed evidence and does not suppress failed cases.
 

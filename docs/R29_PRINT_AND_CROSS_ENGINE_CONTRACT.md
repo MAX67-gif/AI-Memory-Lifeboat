@@ -54,3 +54,10 @@
 ## R29 WebKit `innerText` vs DOM 原文分離診斷（2026-12-03）
 
 第二次真實 WebKit run #46987341930 的合成匯入、選取及第30則搜尋焦點已通過，失敗在 `assert MARKER in ...last.pre.inner_text()`（原 CI runner 第 78 行，`AssertionError`）。R29 不把此錯誤當成資料毀損，也不宣稱已修好；第三次診斷保持嚴格 FAIL 閘門，額外記錄 `textContentHas`（DOM 原文是否存在）、`innerTextHas`（實際渲染文字是否可見）、焦點、訊息矩形、捲動容器高度與 scrollTop 以及 computed visibility。只有定位 WebKit 行為差異後，才能決定是否需要產品修正；不以 textContent 存在替代可讀性驗收。所有紀錄僅固定 synthetic 標記、長度、數值，沒有原始使用者文字。
+
+
+## WebKit 真實 RED：焦點存在但內容離開可視區（2026-12-03）
+
+第三次精確失敗證據 [Actions run #46987774688](https://github.com/MAX67-gif/AI-Memory-Lifeboat/actions/runs/46987774688) 中，WebKit 已成功解析/選取/搜尋第30則；原文 `textContentHas=true`、焦點 `activeLabel=第 30 則訊息`，但 `innerTextHas=false`、`innerTextLength=0`、lazy `computedVisibility=auto`，目標矩形 top=1082、bottom=1637，超過 900px viewport。這不只是一個斷言的測量差異：**使用者的搜尋命中沒有真正捲入可視範圍**。因此不能把 textContent 當可讀性證據，也不能為了讓 CI 過而改成只斷言 textContent。
+
+最小 B 限定補丁：原 R28 其餘 `.message` 仍保留 `content-visibility:auto` 以避免長文字全量布局；只有`:focus` 訊息改為可見，並在下一個 animation frame 對**仍存在、仍為同一焦點、同一來源、同一選取與分段**的目標重新校正 scrollIntoView。來源更換/清除/換頁後 callback 不會再碰舊訊息。新 WebKit gate 除了 DOM 文字、`innerText`，也要求目標矩形和 viewport 相交。此補丁只修顯示與焦點，保留內容及所有解析/隱私限制；實際成功仍必須看新的 head/main CI 結果。

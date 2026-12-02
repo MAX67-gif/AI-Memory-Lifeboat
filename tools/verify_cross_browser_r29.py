@@ -75,6 +75,8 @@ def check_engine(engine: str, inline: bool, executable: str|None = None) -> dict
                 search.fill(MARKER)
                 page.locator('#readerFind').click()
                 assert page.evaluate('document.activeElement?.getAttribute("aria-label")')=='第 30 則訊息'
+                # Check rendered output after the browser's bounded frame-based focus correction.
+                page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
                 last_state=page.evaluate("""(marker) => {
                     const d=document.getElementById('conversationDetail'),
                           last=d.querySelector('.message:last-of-type'),pre=last?.querySelector('pre'),
@@ -88,10 +90,12 @@ def check_engine(engine: str, inline: bool, executable: str|None = None) -> dict
                       detailRect:{top:Math.round(dr.top),bottom:Math.round(dr.bottom)},
                       detailScrollTop:d.scrollTop,detailScrollHeight:d.scrollHeight,
                       detailClientHeight:d.clientHeight,
-                      computedVisibility:last?getComputedStyle(last).contentVisibility:null};
+                      computedVisibility:last?getComputedStyle(last).contentVisibility:null,
+                      viewportIntersects:lr?lr.bottom>0&&lr.top<window.innerHeight:false};
                 }""",MARKER)
                 assert last_state['textContentHas'] is True, {'reason':'PARSED_TEXT_MISSING','state':last_state}
                 assert last_state['innerTextHas'] is True, {'reason':'WEBKIT_RENDERTEXT_NOT_READABLE','state':last_state}
+                assert last_state['viewportIntersects'] is True, {'reason':'WEBKIT_FOCUS_OFFSCREEN','state':last_state}
                 screen=page.evaluate('''() => ({
                     supports: CSS.supports('content-visibility','auto'),
                     computed: getComputedStyle(document.querySelector('.conversation-detail .message')).contentVisibility,

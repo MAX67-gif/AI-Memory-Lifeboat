@@ -98,3 +98,16 @@ test('R29 WebKit separates parsed text from rendered text and includes focus/lay
  for(const k of ['textContentHas','innerTextHas','detailScrollTop','detailClientHeight',
     'computedVisibility','WEBKIT_RENDERTEXT_NOT_READABLE','PARSED_TEXT_MISSING'])assert.ok(src.includes(k));
 });
+
+test('R29 WebKit focused long message gets visible content and bounded post-layout scroll correction',()=>{
+ const css=fs.readFileSync(path.join(root,'style.css'),'utf8');
+ const app=fs.readFileSync(path.join(root,'src/app.js'),'utf8');
+ const py=fs.readFileSync(path.join(root,'tools/verify_cross_browser_r29.py'),'utf8');
+ assert.match(css,/\.conversation-detail \.message:focus\{content-visibility:visible;contain-intrinsic-size:none\}/);
+ assert.match(app,/node\.isConnected&&document\.activeElement===node&&generation===sourceGeneration/);
+ assert.match(app,/readerPage===sourcePage/);
+ assert.match(app,/if\(typeof requestAnimationFrame==='function'\)requestAnimationFrame\(\(\)=>\{/);
+ assert.match(py,/viewportIntersects/);
+ assert.match(py,/WEBKIT_FOCUS_OFFSCREEN/);
+ assert.match(py,/requestAnimationFrame\(resolve\)/);
+});
