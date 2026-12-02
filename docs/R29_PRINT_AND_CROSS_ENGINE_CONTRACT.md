@@ -61,3 +61,12 @@
 第三次精確失敗證據 [Actions run #46987774688](https://github.com/MAX67-gif/AI-Memory-Lifeboat/actions/runs/46987774688) 中，WebKit 已成功解析/選取/搜尋第30則；原文 `textContentHas=true`、焦點 `activeLabel=第 30 則訊息`，但 `innerTextHas=false`、`innerTextLength=0`、lazy `computedVisibility=auto`，目標矩形 top=1082、bottom=1637，超過 900px viewport。這不只是一個斷言的測量差異：**使用者的搜尋命中沒有真正捲入可視範圍**。因此不能把 textContent 當可讀性證據，也不能為了讓 CI 過而改成只斷言 textContent。
 
 最小 B 限定補丁：原 R28 其餘 `.message` 仍保留 `content-visibility:auto` 以避免長文字全量布局；只有`:focus` 訊息改為可見，並在下一個 animation frame 對**仍存在、仍為同一焦點、同一來源、同一選取與分段**的目標重新校正 scrollIntoView。來源更換/清除/換頁後 callback 不會再碰舊訊息。新 WebKit gate 除了 DOM 文字、`innerText`，也要求目標矩形和 viewport 相交。此補丁只修顯示與焦點，保留內容及所有解析/隱私限制；實際成功仍必須看新的 head/main CI 結果。
+
+
+## 同源 Chrome 真正 viewport 反證：Grid 自動列尺寸是另一個根因
+
+僅 `.message:focus{content-visibility:visible}` + 單次 frame scroll 未完全解決桌面 Chrome 的可見位置：獨立實驗 30 則固定 synthetic 時 `.reader` 只有高568px，**內部 `.conversation-detail` 卻被 CSS grid auto row 撐到高8650px**，目標第30則 top=2799 超出900px viewport；`innerText` 與 ARIA focus 都正確但不可見。這是確定的真實版面缺陷，不能用 `textContent` 或單卡 CSS 來掩蓋。
+
+對相同 HTML、CSS／script Hash CSP、相同 synthetic fixture，在 Chrome 144 分別只追加測試 CSS：加 `@media(min-width:701px){.reader{grid-template-rows:minmax(0,1fr)}.conversation-detail{min-height:0}}` 後 reader 高568/detail 高568，detail 真正可捲動（scrollHeight8650、scrollTop8082），第30則矩形 top=204/bottom695，在900px viewport 內；原有 700 行動端規則與高度不改。另測固定 height570也可解決，但會強制浪費短對話空間，因而不採用；單純讓 `.reader` 變成 `overflow:auto` 不會修復真正的子元素捲動。
+
+此新增修正保持**只對 desktop grid row 追加約束**，列印模式以 `display:block` 獨立處理，且不變更 parser、輸出授權、DOM/700限制、舊版。正式判斷仍以 GitHub exact-head WebKit、Chrome列印、既有回歸的實際 CI 為準。

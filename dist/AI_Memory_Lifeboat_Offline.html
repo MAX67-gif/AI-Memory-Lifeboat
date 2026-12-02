@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QXkiPs0/BF2+eGg7mo5CdcB+bkZPXUQSFMMmTsAST8k=' 'sha256-WZTDWI8WQvGh9lJrmmdSXA6c/iiZqYZpJl/5e2q/Qrc=' 'sha256-2IiXLe4NF0Zl32yi1YgI/wLJKfu4TmpRdGDcQn2N/y8=' 'sha256-v4KJQIM7q7CH23oLiL7UVypmli6GSyTPnYiHALIrjMo=' 'sha256-CGguLXYdujCKeSU5k3uKxPFiyOh33/kOD5gos+2MeLQ=' 'sha256-3X8ZjQHhkdNew2ef/lw5XG/zgEqGm1qbgiOOnkPsprU=' 'sha256-c8NHi5l/4DWr9LYbx3GXuZdh79SYsQHEC2K6CZFwpf0=' 'sha256-Prj7LUZ0PgyQ+CW2Z4fsx6r8OVPJqnud6Dq+wyEmftU=' 'sha256-JRJyRZU1tJIdzuAw3Ap7H3oKlK1ghToCfjlm4tvK894=' 'sha256-CrhcnK8hk7HBQaYQy1aarTVGIykPmgcjQVLeWr03dWw=' 'sha256-lQpxoy2PPKPxspQ97jmOVO9unCQ06Gs5QisKnvGxw6E='; style-src 'sha256-z0WVcMTjF8DteNaYM2vxhO0mtEg675CCsM3KsO5GZvA='; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QXkiPs0/BF2+eGg7mo5CdcB+bkZPXUQSFMMmTsAST8k=' 'sha256-WZTDWI8WQvGh9lJrmmdSXA6c/iiZqYZpJl/5e2q/Qrc=' 'sha256-2IiXLe4NF0Zl32yi1YgI/wLJKfu4TmpRdGDcQn2N/y8=' 'sha256-v4KJQIM7q7CH23oLiL7UVypmli6GSyTPnYiHALIrjMo=' 'sha256-CGguLXYdujCKeSU5k3uKxPFiyOh33/kOD5gos+2MeLQ=' 'sha256-3X8ZjQHhkdNew2ef/lw5XG/zgEqGm1qbgiOOnkPsprU=' 'sha256-c8NHi5l/4DWr9LYbx3GXuZdh79SYsQHEC2K6CZFwpf0=' 'sha256-Prj7LUZ0PgyQ+CW2Z4fsx6r8OVPJqnud6Dq+wyEmftU=' 'sha256-JRJyRZU1tJIdzuAw3Ap7H3oKlK1ghToCfjlm4tvK894=' 'sha256-CrhcnK8hk7HBQaYQy1aarTVGIykPmgcjQVLeWr03dWw=' 'sha256-lQpxoy2PPKPxspQ97jmOVO9unCQ06Gs5QisKnvGxw6E='; style-src 'sha256-+5Tqi2XxdeovUnfWWoo9CW/5BQYe47sXurS6UbKQpe0='; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
   <meta name="description" content="AI Memory Lifeboat: 檢查、搜尋與離線閱讀 ChatGPT 官方匯出內容，不傳送你的對話。">
   <title>AI Memory Lifeboat｜AI 對話救生艇 v0.11.5 Preview</title>
   <style>
@@ -151,6 +151,8 @@
 
 /* R28: skip expensive layout for offscreen long-text message cards. DOM/text unchanged. */
 .conversation-detail .message{content-visibility:auto;contain-intrinsic-size:auto 160px}
+/* R29: constrain desktop grid row so long messages scroll INSIDE the reader, not behind its hidden viewport. */
+@media(min-width:701px){.reader{grid-template-rows:minmax(0,1fr)}.conversation-detail{min-height:0}}
 /* R29 WebKit focus parity: a targeted message must be readable when a lazy estimate shifts scroll. */
 .conversation-detail .message:focus{content-visibility:visible;contain-intrinsic-size:none}
 @media print{.conversation-detail .message{content-visibility:visible}}

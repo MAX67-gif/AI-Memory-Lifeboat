@@ -111,3 +111,10 @@ test('R29 WebKit focused long message gets visible content and bounded post-layo
  assert.match(py,/WEBKIT_FOCUS_OFFSCREEN/);
  assert.match(py,/requestAnimationFrame\(resolve\)/);
 });
+
+test('R29 desktop reader keeps an actual bounded scrolling row and mobile width rule untouched',()=>{
+ const css=fs.readFileSync(path.join(root,'style.css'),'utf8');
+ assert.match(css,/@media\(min-width:701px\)\{\.reader\{grid-template-rows:minmax\(0,1fr\)\}\.conversation-detail\{min-height:0\}\}/);
+ assert.ok(css.includes('@media(max-width:700px){'));
+ assert.ok(css.includes('.reader{grid-template-columns:1fr;max-height:none}'));
+});
