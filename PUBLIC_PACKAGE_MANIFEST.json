@@ -1,11 +1,11 @@
 {
   "schema": "aml.public-package.v1",
-  "version": "0.11.4-preview-source",
-  "date": "2026-11-25",
+  "version": "0.11.5-preview-source",
+  "date": "2026-12-03",
   "base_public_main": "d41462dbe1b2c97f1448a5deb79f1b945cd7d27b",
   "github_publication": "EXTERNAL_VERIFICATION_REQUIRED",
   "github_branch_merge": "EXTERNAL_VERIFICATION_REQUIRED",
-  "source": "R27 v0.11.3 checksum-preserving product plus R28 offscreen long-text layout guard; original data, privacy and capacity contracts retained",
+  "source": "R28 v0.11.4 bounded long-text layout plus R29 proven print-scrolling fix; parser/privacy/capacity contracts retained",
   "scope": [
     "R6 bounded ChatGPT JSON and ZIP shards unchanged",
     "R7 bilingual first-task guide (not a full English UI)",
@@ -26,7 +26,8 @@
     "R25 strict 1-based direct navigation for bounded 200-row conversation lists, visible-selection lease and IME-safe Enter; synthetic R23/R24 research remains outside product runtime",
     "R26 separate synthetic JSON/ZIP boundary/long-task research, no product capacity change",
     "R27 IEEE CRC32 precomputed table improves checksum hot path, preserving ZIP CRC mismatch rejection and every parser bound",
-    "R28 defer offscreen long-message layout with native content-visibility:auto; retain complete DOM/text, 700-window, explicit sensitive export and print visibility"
+    "R28 defer offscreen long-message layout with native content-visibility:auto; retain complete DOM/text, 700-window, explicit sensitive export and print visibility",
+    "R29 remove scroll viewport clipping in user-initiated print, preserve screen CV performance, current-window-only scope, PDF first/last full-text and unselected-title privacy gate"
   ],
   "limits": {
     "zip_bytes": 134217728,
@@ -67,6 +68,12 @@
       "sha256": "f6e825afe3224b20371d27a87922d25a442b193bc1ab9508dff994cf0637a838",
       "git_blob_sha1": "dd85376a3d3a10f6fd2a8aa30fb2367e652cda62",
       "bytes": 1147
+    },
+    {
+      "path": ".github/workflows/print-browser-r29.yml",
+      "sha256": "ae9d3fc02d40a812d06188e4a1659b7fb926fc22ab0f72003664ea00dafb1b7f",
+      "git_blob_sha1": "0fd5f0ccda5c29ee76599f7e40a088b0d167896d",
+      "bytes": 2958
     },
     {
       "path": ".github/workflows/reader-browser.yml",
@@ -165,6 +172,12 @@
       "bytes": 4686
     },
     {
+      "path": ".github/workflows/release-offline-r29.yml",
+      "sha256": "9d8f7e76ca29fbfa75ce80b26085434fe57bcd14f6bd2a3bdfc35ebb5938607c",
+      "git_blob_sha1": "43a0d94366196c198e16afb3f6293d777f552ad6",
+      "bytes": 5520
+    },
+    {
       "path": ".github/workflows/release-offline-r8.yml",
       "sha256": "0584f308e87b5138c4487cf6cd9aff8bc3b1e1145341d12e93fe2c24112df232",
       "git_blob_sha1": "ea0d30be2374a993e5e3f84d3e795b928c1affc1",
@@ -196,15 +209,15 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "f660b23d69d1cc9652cee2c646fe4fe5af46becc0ee6da1389a6e2be79c97515",
-      "git_blob_sha1": "fa27138b69c83e28bace2ad2dfff20533ee8232d",
-      "bytes": 12146
+      "sha256": "590747ea780afea8960211e62b3774e161347958a55e1265f94d3f1750759b9c",
+      "git_blob_sha1": "7d9308d51fe087ed936ae19507ded7faa72d44d7",
+      "bytes": 13232
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "716ee1343d98058eabe7677192731f7b39ab109e1e50846f1a5c06a40bc7a4bc",
-      "git_blob_sha1": "e7840514042d3886f9ec8ee02a7fde181ec3f522",
-      "bytes": 18645
+      "sha256": "55ce85c4256db271e133cb165b8ce31a89cfd18df07de96e15d3ad5354771dfb",
+      "git_blob_sha1": "b86e5b36259e3b4c73fcec8108e128349c32c804",
+      "bytes": 20856
     },
     {
       "path": "CONTRIBUTING.md",
@@ -214,9 +227,9 @@
     },
     {
       "path": "dist/AI_Memory_Lifeboat_Offline.html",
-      "sha256": "0fe26c7aa0aeff198023002fceab82e656e285be4cc4f6eb7d6bf888fe943f17",
-      "git_blob_sha1": "d278c222c400ff5b5039fe5f658219ed22335e9c",
-      "bytes": 150308
+      "sha256": "3d1262195b6dd6d3232e4e0df83ee4d9dcd231ed84dc7ad1bc11d21f39b97b1a",
+      "git_blob_sha1": "3ddd8ff13daa912a4aee67bb3a870ca87059c6a6",
+      "bytes": 152010
     },
     {
       "path": "docs/ARCHIVE_PATH_ASSESSMENT.md",
@@ -465,6 +478,18 @@
       "bytes": 1335
     },
     {
+      "path": "docs/R29_PRINT_AND_CROSS_ENGINE_CONTRACT.md",
+      "sha256": "a9062382b4ebb91ccc5c65208800b13fb921eb141cfb7fe81fa644d38bec0cf6",
+      "git_blob_sha1": "7e2fbcd994c8df0aab944400b51e34e17969d043",
+      "bytes": 10271
+    },
+    {
+      "path": "docs/R29_RELEASE_NOTES.md",
+      "sha256": "86a37318da14e8f3c5c0d1fc23e8d9596ccbeecf3f5e9816e0b0e1c8634014e7",
+      "git_blob_sha1": "e192dabfc29bac7f10bab11a8b162783a3e11ba2",
+      "bytes": 1789
+    },
+    {
       "path": "docs/R5_FIRST_RESULT_AND_PILOT_V2.md",
       "sha256": "2807de6c99123ffd177d1be99af1a92cd1ac57c8d69dedc901c019fdeb877c2d",
       "git_blob_sha1": "77ee75ed9683afaf7bf3965636487e8ba10f03a8",
@@ -538,8 +563,8 @@
     },
     {
       "path": "index.html",
-      "sha256": "49306fde37d50a9fa32fdcacbb816fad6213ee8f2ce9e80625629eb23b6d1b9d",
-      "git_blob_sha1": "59ce4b996a616d64eea290e7667a57fbe31c15bd",
+      "sha256": "e7170fe17b69f3f6374ff1f73f95102315abd5b082f778942f80a5a7886e4bc9",
+      "git_blob_sha1": "dea76b42e39cdfc89c47da54d409aa747ddd6cbf",
       "bytes": 22111
     },
     {
@@ -550,8 +575,8 @@
     },
     {
       "path": "package.json",
-      "sha256": "7dd4b172b37ff4ab5a3e712b3df954cd8ed5cfb2b5277ab26ced5ad1b7564417",
-      "git_blob_sha1": "87bde383d506e3d652650e8ead8c2d5b83932dc9",
+      "sha256": "99dd28e7cadf29b04cb6834bc241af30292ee662d0288b8557ba5afb410e3e2d",
+      "git_blob_sha1": "c92fc38a8e2b14a1fad24227bdbf8ff86d51141e",
       "bytes": 900
     },
     {
@@ -562,15 +587,15 @@
     },
     {
       "path": "README.en.md",
-      "sha256": "271519853c14f5df5bc36f1848846f116eb03476022ee84cf2543e78cb1d5858",
-      "git_blob_sha1": "a128807423a9c886c0667ad35dc321e9bdff652b",
-      "bytes": 22655
+      "sha256": "b30a763caf7b2ff3937233afa35e9c9f861b25e5f35c9758d37caab235a1e409",
+      "git_blob_sha1": "c92315e31d7cf41f21107b82f0e4ee811a3b8f3e",
+      "bytes": 23291
     },
     {
       "path": "README.md",
-      "sha256": "2d37241f144155aa613548d4a22badd571e713fa3afe04d623ee947f85ff5faf",
-      "git_blob_sha1": "6a67a6c24b1fbfaffabb95840494c9645d04eb2c",
-      "bytes": 26386
+      "sha256": "a4d852076f48a3f67413a1fa5e215127dff30f163bafec869a755cc1ad2737ba",
+      "git_blob_sha1": "bd808d88fd593cb968a95da8efd289d0cc36d5b4",
+      "bytes": 27117
     },
     {
       "path": "SECURITY.md",
@@ -580,20 +605,20 @@
     },
     {
       "path": "src/app.js",
-      "sha256": "a8f656819931f18d00528e1ef6ee059548f5d63ac70087dd0617a2988bdf26df",
-      "git_blob_sha1": "5102ec8ab36a4b675e061aa4fe56846ea1eff278",
-      "bytes": 41359
+      "sha256": "b5c124be8da7fd0278424ca2e62b57e30936c7961e2bbd28d17e78aefdda9f9c",
+      "git_blob_sha1": "4588bf59e9759a45027c5a90aabff11b6ed881a2",
+      "bytes": 42017
     },
     {
       "path": "src/compare.js",
-      "sha256": "cd71b08d252f7c056f8aa0c84fa17c294d164b59a774b5cbcabd5c12e0ac2592",
-      "git_blob_sha1": "5c2a312b14e1c892bec564d92a5784d16aeaeec0",
+      "sha256": "a317156247cd39f2f6ca96457f31b3b4e87a8bf77c27c1ad6d5ea4c3caa3d0d4",
+      "git_blob_sha1": "b1f362140d0e2473fe74793501b12615d1c42f06",
       "bytes": 5023
     },
     {
       "path": "src/core.js",
-      "sha256": "97d3d1addbf23f547e7c2c2a16f04f7c02cf63e8c7bcbdd8e09fefcfa883bbbe",
-      "git_blob_sha1": "a67f2b876f91f916ff2207d79551ecd8e66ff6d9",
+      "sha256": "4ead2155af0aa5d3c7334941d285e97d06dff8b9215f0d142cbd38ea10466c72",
+      "git_blob_sha1": "f01c85b153d634d6e9d64c7c7fb4f367bfe9db3d",
       "bytes": 18096
     },
     {
@@ -604,20 +629,20 @@
     },
     {
       "path": "src/first_result.js",
-      "sha256": "296a3969ece9dc77fc14a04f39e4d3d191fca9aba6eb00e0dd9e848f780b9918",
-      "git_blob_sha1": "d849a282cd156cf7d36563c9759efa23127cb680",
+      "sha256": "41c5cf9a39451f1a70e775cc744d5e22800a1938aa3bcdb0e07b3553c9b76206",
+      "git_blob_sha1": "52e6a2f2205f85b036a0825d38f81fffd803fad4",
       "bytes": 5046
     },
     {
       "path": "src/gateway.js",
-      "sha256": "8d09f285c6e68e7f656e15c4c99dcb4e3654673fa06b0fa6855f8eaaa072f7be",
-      "git_blob_sha1": "741ac4941e8a1ea9dc9b86961c6af969b18f7c4b",
+      "sha256": "d39af374249fd61f063a06afc1d73e4f8a2dc7596184521ce87e6b6fda8c44bd",
+      "git_blob_sha1": "b2c6d33dc660e2f9679f2f92e31f833e8fe145c9",
       "bytes": 5641
     },
     {
       "path": "src/health.js",
-      "sha256": "f8059dfb01e01d46989adccccd52c65304589b79ab1c111f0a24c584a4df3c1d",
-      "git_blob_sha1": "5389f40108bbbfe4f0a4ec7f0b730e756bf76ce5",
+      "sha256": "9eb6fb4e5e351bc7c6f6aaf51e967c278461c16e5f35db73edbe4c107c9577c3",
+      "git_blob_sha1": "fd9c5250a9c1c1eb74b9e353b6609a2559668f46",
       "bytes": 7327
     },
     {
@@ -646,9 +671,9 @@
     },
     {
       "path": "style.css",
-      "sha256": "ed0fbe9cd95debab4d125cdd1a30ed98d40aaf0720efb40ebfb5c5336ed0629c",
-      "git_blob_sha1": "d9646eb9f2fb7555bc753bb22430e16b6d68facb",
-      "bytes": 17901
+      "sha256": "edcf67e86602388ffe6ae204eb91d3973748fbe19ab7d12668709c660a77948d",
+      "git_blob_sha1": "160741b91548a13a1217a56cc4bf0ba49198d991",
+      "bytes": 18945
     },
     {
       "path": "tests/test_archive_assessment.js",
@@ -676,8 +701,8 @@
     },
     {
       "path": "tests/test_gateway_r7.js",
-      "sha256": "a516c498132b7e2ad1f220aa9f8ca998c9b69ad2c86f03a44f8ccf9396bfa1fd",
-      "git_blob_sha1": "26240e4904e1c78f36b84238b73f9f2b9be4798b",
+      "sha256": "753b3065513917b238ceffc2931497fed0a503b42d58e73a72c66a77300d846a",
+      "git_blob_sha1": "a74e4f532abd689c41b7e7dc61954ef88b1620fb",
       "bytes": 2979
     },
     {
@@ -700,8 +725,8 @@
     },
     {
       "path": "tests/test_publication.js",
-      "sha256": "4400a94687e1c008b6debc6a82aca7ff40e95f02832f23571a0cf78867c72ab9",
-      "git_blob_sha1": "26053266cab401c3f15f3fe08439b268b1cecaf6",
+      "sha256": "92ce88e628c3488c6b0412e04649bef03fedbe1958f29f0ab1e71ba89cbcbf39",
+      "git_blob_sha1": "50d61584f644cd8f8c69b037477dc2ab1c04f89a",
       "bytes": 2254
     },
     {
@@ -712,8 +737,8 @@
     },
     {
       "path": "tests/test_r17_keyboard_focus.js",
-      "sha256": "45ebc18edc3dd184a0285ad0952700a0c6fef73322ee4b839063f94db3cd7464",
-      "git_blob_sha1": "54cce682b69facfe3e9642419211c90c41bd0cd6",
+      "sha256": "963eaeee07019c0b463b1b4b0effb93f34c4718f44210c5d3fe79ae2e4345903",
+      "git_blob_sha1": "be4e6335d904c6e46db1b66bae321b93e1624615",
       "bytes": 2138
     },
     {
@@ -771,15 +796,21 @@
       "bytes": 3592
     },
     {
+      "path": "tests/test_r29_print.js",
+      "sha256": "adff6bbadcade52dbf614deff8956058e44bca2f1b031a8f3bce3a0d99f53e2c",
+      "git_blob_sha1": "b1437e6b49de9a89d6a2855317ff4d7be803e44e",
+      "bytes": 7275
+    },
+    {
       "path": "tests/test_r5_first_result.js",
-      "sha256": "3e8a6cd2d96a7e5cc36681ba39c9bb27c2943011619456ad251e36f86927c39a",
-      "git_blob_sha1": "6b474063af5836a198074e23465b15b57481cded",
+      "sha256": "c1b113d4428e017265664b01b773ed02806f69ed152ae1ca5d661a4e6a3a6fd2",
+      "git_blob_sha1": "c6c64eb238c3a57ec32fc7ee866220363a0079ac",
       "bytes": 4715
     },
     {
       "path": "tests/test_r6_package_manifest.js",
-      "sha256": "944576313c28d07b18ee0e229ea9bf8023ea6cf854c4d71c7d203d5aecc8d708",
-      "git_blob_sha1": "0880379370b7dc93a3779637177a2e068521ba38",
+      "sha256": "8ad901236c355f8641b730790c10bb34920c97a7e4bab38b23b9c044887ac0fe",
+      "git_blob_sha1": "ffab84c151e42a749452d067ffa6919f8386b9b6",
       "bytes": 2485
     },
     {
@@ -879,15 +910,21 @@
       "bytes": 3387
     },
     {
+      "path": "tests/test_release_r29.js",
+      "sha256": "227a4dff8ddfbae2413743d69968766ad2cfd7bb23638275658dd662281fe5de",
+      "git_blob_sha1": "b54fceede442a93d74588c5e02563f830465efa8",
+      "bytes": 3387
+    },
+    {
       "path": "tests/test_release_r8.js",
-      "sha256": "9bc49fb1b2262f273bb3028686230d70ad249d3e5f5c9e4ebc8628c5b5121fa3",
-      "git_blob_sha1": "afc49045bc30f2f344644d5050a9ceedbd4f8dce",
+      "sha256": "cc8d402b75a6231d0e98c66fdb10bf2ad534883401807b315efe1d16941cfd2d",
+      "git_blob_sha1": "efe87b428531a9a2536113b297f36f9d4ad9f164",
       "bytes": 3335
     },
     {
       "path": "tests/test_release_r9.js",
-      "sha256": "ccba36849d08e2006c8ed6e26bde683888590f71af74772375e1dc1b03561ef9",
-      "git_blob_sha1": "7f96a48086fddf857f08e403c48b8720b2bb696a",
+      "sha256": "76ab43614c4e70d61fe435599e5b0f3aef60da124300a875d63791bbf5b5359d",
+      "git_blob_sha1": "e18cc35470284fa0626beef45e41a8ff3d84f2a1",
       "bytes": 3741
     },
     {
@@ -922,14 +959,14 @@
     },
     {
       "path": "tools/build_manifest.js",
-      "sha256": "477b1ace4f25b46036998ddf7f47e81b0b729340a77d64a9d67f6c550e68dab3",
-      "git_blob_sha1": "dcff6c163b9db4942ee504ef5cf8a6310d4e34b0",
-      "bytes": 5486
+      "sha256": "a81b897da77c363fed4bd2cb95bd26c164427e939878d60a1f02718742ed3697",
+      "git_blob_sha1": "ad6efc170a3e8e7a0d9875412053d52cf999c90c",
+      "bytes": 5699
     },
     {
       "path": "tools/build_standalone.js",
-      "sha256": "8d7ffe7348adde76457fa52fe09aeb51d041a3d7c27b245f313f26022a8dacbd",
-      "git_blob_sha1": "d1229afeecf2fa84a0d49f589b214ed251ef9247",
+      "sha256": "c7060ff7cbc0a88d9360a93357f1358d31cd496ef99129ef7abced253bae8f1c",
+      "git_blob_sha1": "e13b97e76f9f2eb660c7c53306d5f7973a83b0a6",
       "bytes": 2704
     },
     {
@@ -951,10 +988,22 @@
       "bytes": 18028
     },
     {
+      "path": "tools/verify_cross_browser_r29.py",
+      "sha256": "1f5d6ab48bf1d3cb8e994ced7e34ba39ff98ec5c25ea9ffc54df153e3eb9a19f",
+      "git_blob_sha1": "f693688c67d78d3b0210f82785661c5197057984",
+      "bytes": 9810
+    },
+    {
       "path": "tools/verify_longtext_r28.js",
       "sha256": "e9857d96361195a7576d27dbd496cc6e6558f82e479b25e5eee19f539fa17ff9",
       "git_blob_sha1": "cd773b8ec4b820be3fa1c5fd29acf0141c592f66",
       "bytes": 17146
+    },
+    {
+      "path": "tools/verify_print_r29.js",
+      "sha256": "bdcb210f1630d69bb7cd5fbee5e4939c568bff6b7eb443011914c4cfd54bfffa",
+      "git_blob_sha1": "66d9ebe1eef34ceb0e6b433d4ba945092f4d455d",
+      "bytes": 16635
     },
     {
       "path": "tools/verify_reader_browser.js",
