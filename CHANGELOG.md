@@ -1,4 +1,5 @@
 ## v0.11.5 — R29 (2026-12-03; new release subject to real GitHub PR/main/Release validation)
+- R29 cross-engine CI records bounded Python traceback on otherwise empty WebKit AssertionError; preserves failed evidence and does not suppress failed cases.
 
 - Fix reproducible browser print clipping: the selected conversation's final messages were hidden by the old 570px reader scroll viewport, despite R28 `content-visibility:visible` print override. A synthetic PDF contained message #1 but not #20. Print-only CSS releases outer and inner overflow and removes the height cap while hiding unrelated conversation titles and navigation controls. It does not change screen layout, parsed text or the 700-message reader window.
 - Pin R29 CI browser jobs to supported Ubuntu 24.04 and install PDF text extractor explicitly when missing; keep first-run Ubuntu 26.04 setup failures in history. Add real Chrome file:// print-to-PDF with extracted first/last sentinel checks, unrelated-title absence, 700 × 8,000-character screen/focus/privacy regression; add synthetic Firefox/WebKit print/fallback research with raw artifacts.

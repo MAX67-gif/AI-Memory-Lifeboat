@@ -85,3 +85,10 @@ test('R29 browser research and publisher pin supported CI OS and install real PD
  assert.match(wf,/sudo apt-get install -y --no-install-recommends poppler-utils/);
  assert.match(release,/sudo apt-get install -y --no-install-recommends poppler-utils/);
 });
+
+test('R29 Firefox/WebKit research reports exact red traceback instead of empty AssertionError',()=>{
+ const src=fs.readFileSync(path.join(root,'tools/verify_cross_browser_r29.py'),'utf8');
+ assert.match(src,/traceback\.format_exc\(limit=6\)/);
+ assert.match(src,/report\['traceback'\]/);
+ assert.match(src,/failureClass/);
+});

@@ -9,6 +9,7 @@ import hashlib
 import json
 import pathlib
 import sys
+import traceback
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -125,8 +126,9 @@ def main():
         report=check_engine(a.engine,a.inline,a.executable)
     except Exception as e:
         report={'schema':'aml.r29.cross-engine.v1','engine':a.engine,'verdict':'ENV_BLOCKED' if 'ERR_BLOCKED_BY_ADMINISTRATOR' in str(e) else 'FAIL',
-                'failureClass':type(e).__name__,'detail':str(e)[:500]}
-        print('R29_ENGINE_FAIL',a.engine,report['detail'],file=sys.stderr)
+                'failureClass':type(e).__name__,'detail':str(e)[:500],
+                'traceback':traceback.format_exc(limit=6)[-1600:]}
+        print('R29_ENGINE_FAIL',a.engine,report['detail'],report['traceback'],file=sys.stderr)
         with open(out/f'r29-{a.engine}-research.json','w',encoding='utf-8') as f:json.dump(report,f,indent=2)
         return 1
     with open(out/f'r29-{a.engine}-research.json','w',encoding='utf-8') as f:json.dump(report,f,indent=2)

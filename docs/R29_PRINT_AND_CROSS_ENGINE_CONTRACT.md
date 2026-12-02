@@ -44,3 +44,8 @@
 第一版 HEAD 的 Node 321/321 PASS。新增 workflow 的 Firefox/WebKit 在執行用例前 FAIL：GitHub 的 `ubuntu-latest` 已指向 Ubuntu 26.04，所選 Playwright 1.56.0 對此組合明確回報不支援，並無瀏覽器測試執行；真實 Chrome print job 在操作前也因找不到 `pdftotext` 而 fail。兩者屬於 **ENV_SETUP/UNTESTED**，**不代表**產品列印或跨引擎行為 FAIL／PASS。保留原失敗 Actions run #46986277755。
 
 最小修補：只在 R29 Chrome print、Firefox/WebKit 研究及新 R29 one-time release 工作流程指定 `ubuntu-24.04`；print/release 工作先確認 `pdftotext`，缺少才安裝 `poppler-utils`。Playwright 版本仍固定 1.56.0、沒有改 Chrome/Firefox/WebKit 用例、沒有增加無條件重試，也沒有放鬆 PDF 首末標記或資料隱私驗證。只有修補後 exact head / main 真實成功才會升級狀態。
+
+
+## WebKit 第一輪實際跨引擎反證（2026-12-03）
+
+修正 ubuntu-24.04 後，Firefox 兩 viewport SUCCESS；WebKit 已安裝且真正執行原始測試，但回傳 `AssertionError` 空白訊息，原始 GitHub [CI run #46986539033](https://github.com/MAX67-gif/AI-Memory-Lifeboat/actions/runs/46986539033) / job #143841692923 失敗，artifact 的 `failureClass=AssertionError`、`detail=""`。此為**未解決的真實測試 FAIL**，不得歸類為環境缺套件、亦不能以 Chrome PASS 代替。追加 CI-only traceback、固定行號/方法診斷（不記使用者資料）；找出具體 assert 後再做最小修正及獨立重驗。正式版不可提前合併/發布。
