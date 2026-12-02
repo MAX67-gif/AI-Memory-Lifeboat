@@ -1,4 +1,4 @@
-/* AI Memory Lifeboat v0.11.5 — user-triggered browser application only. MIT. */
+/* AI Memory Lifeboat v0.11.6 — user-triggered browser application only. MIT. */
 (function(){'use strict';
   const $=id=>document.getElementById(id);
   const e={file:$('archiveFile'),status:$('status'),clear:$('clearBtn'),results:$('results'),metrics:$('metrics'),
@@ -196,6 +196,10 @@
     e.readerPrevHit.disabled=readerHits.length===0;e.readerNextHit.disabled=readerHits.length===0;
     if(readerHits.length)e.readerHitInfo.textContent=`本對話保留文字中找到 ${readerHits.length} 則命中${readerHitCursor>=0?'；目前第 '+(readerHitCursor+1)+' 個':''}。`;
     e.detail.replaceChildren();
+    // R30: printer-specific scope comes ONLY from the displayed bounded current-path window.
+    // The screen reader and single-conversation HTML export retain their existing behavior.
+    const printScope=document.createElement('p');printScope.className='print-scope-note';
+    printScope.textContent=`列印範圍：已保留的目前分支第 ${first}-${win.start+win.items.length} / ${win.total} 則；只包含目前段落，不代表完整備份。其他段落、其他分支、未顯示文字及附件不在本次列印範圍。`;
     const title=document.createElement('h3');title.textContent=c.title;
     const meta=document.createElement('p');meta.className='small-note';
     meta.textContent=`${core.formatTime(c.updated)} · 本段顯示 ${win.items.length} / ${c.messages.length} 則已讀取目前分支訊息`;
@@ -210,6 +214,7 @@
       note.textContent=`為避免瀏覽器一次渲染過多內容，每段最多 ${MAX_RENDERED_MESSAGES} / ${c.messages.length} 則；現在顯示第 ${win.page+1}/${win.totalPages} 段，可用上方上一段／下一段或搜尋命中定位閱讀其餘保留訊息。搜尋仍涵蓋全部已保留的目前分支文字。單篇 HTML 可含全部保留訊息，但受 16 MiB 上限限制；截短尾段及非目前分支不包含在內。`;
       e.detail.append(note);
     }
+    e.detail.append(printScope);
     e.detail.append(title);
     if(c.pathStatus!=='CURRENT_PATH_PRESENT'||c.excludedNodes){
       const n=document.createElement('p');n.className='note';
@@ -512,21 +517,21 @@
     if(!current)return;
     const receipt=window.AMLPilotR5.createReceipt({ease:e.pilotEase.value,clarity:e.pilotClarity.value,reuse:e.pilotReuse.value,
       firstTask:e.pilotTask.value,understandsScope:e.pilotScope.value},demoActive?'SYNTHETIC_DEMO':'PERSONAL_EXPORT');
-    download(JSON.stringify(receipt,null,2),'aml-pilot-feedback-v0.11.5.json','application/json;charset=utf-8');
+    download(JSON.stringify(receipt,null,2),'aml-pilot-feedback-v0.11.6.json','application/json;charset=utf-8');
     e.pilotStatus.textContent='僅已下載到你的裝置，沒有自動傳送。請自行檢查內容，分享與否由你決定。';
   });
   e.downloadFirstResult.addEventListener('click',()=>{
     if(healthReport)download(window.AMLFirstResult.format(healthReport,demoActive?'SYNTHETIC_DEMO':'PERSONAL_EXPORT'),
-      'aml-first-result-v0.11.5.txt','text/plain;charset=utf-8');
+      'aml-first-result-v0.11.6.txt','text/plain;charset=utf-8');
   });
   e.verifyAttachments.addEventListener('click',()=>{void verifyAttachments();});
-  e.downloadHealth.addEventListener('click',()=>{if(healthReport)download(JSON.stringify({...healthReport,source_mode:demoActive?'SYNTHETIC_DEMO':'PERSONAL_EXPORT'},null,2),'aml-health-v0.11.5.json','application/json;charset=utf-8');});
+  e.downloadHealth.addEventListener('click',()=>{if(healthReport)download(JSON.stringify({...healthReport,source_mode:demoActive?'SYNTHETIC_DEMO':'PERSONAL_EXPORT'},null,2),'aml-health-v0.11.6.json','application/json;charset=utf-8');});
   const picker=document.querySelector('label[for="archiveFile"]');
   picker.addEventListener('keydown', ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();e.file.click();}});
   e.file.addEventListener('change',()=>{if(e.file.files?.[0])void importFile(e.file.files[0]);});
   e.olderFile.addEventListener('change',()=>{if(e.olderFile.files?.[0])void importOlder(e.olderFile.files[0]);});
-  e.compareDownload.addEventListener('click',()=>{if(compared)download(JSON.stringify(compared.summary,null,2),'aml-diff-summary-v0.11.5.json','application/json;charset=utf-8');});
-  e.downloadReviewGuide.addEventListener('click',()=>{if(compared)download('\uFEFF'+view.formatReviewGuide(compared.summary),'aml-review-guide-v0.11.5.txt','text/plain;charset=utf-8');});
+  e.compareDownload.addEventListener('click',()=>{if(compared)download(JSON.stringify(compared.summary,null,2),'aml-diff-summary-v0.11.6.json','application/json;charset=utf-8');});
+  e.downloadReviewGuide.addEventListener('click',()=>{if(compared)download('\uFEFF'+view.formatReviewGuide(compared.summary),'aml-review-guide-v0.11.6.txt','text/plain;charset=utf-8');});
   e.clear.addEventListener('click',reset);
   e.list.addEventListener('keydown',ev=>{
     // Arrow/Home/End move focus only within the visible page. Enter/Space select explicitly.
@@ -575,7 +580,7 @@
   e.comparePrev.addEventListener('click',()=>{if(!compared||e.comparePrev.disabled)return;comparePage--;e.compareJumpStatus.textContent='';renderComparison();e.compareList.scrollTop=0;});
   e.compareNext.addEventListener('click',()=>{if(!compared||e.compareNext.disabled)return;comparePage++;e.compareJumpStatus.textContent='';renderComparison();e.compareList.scrollTop=0;});
   e.search.addEventListener('input',()=>{clearListJumpInput();listPage=0;if(current)renderList();});
-  e.audit.addEventListener('click',()=>{if(current)download(JSON.stringify(current.audit,null,2),'aml-audit-v0.11.5.json','application/json;charset=utf-8');});
+  e.audit.addEventListener('click',()=>{if(current)download(JSON.stringify(current.audit,null,2),'aml-audit-v0.11.6.json','application/json;charset=utf-8');});
   e.html.addEventListener('click',requestSensitiveExport);
   e.cancelHtmlExport.addEventListener('click',revokeSensitiveExport);
   e.htmlExportConfirm.addEventListener('close',()=>{pendingSensitiveExport=null;});

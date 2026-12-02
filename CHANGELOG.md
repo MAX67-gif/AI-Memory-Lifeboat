@@ -1,3 +1,10 @@
+## v0.11.6 — R30 (2026-12-03; official GitHub Release and CI required)
+
+- Explicitly disclose the retained CURRENT message-window range in printed PDFs: first/last/total indices and excluded other windows, branches, truncated text, attachments. The disclosure is hidden in normal screen reading.
+- Keep R29 print clipping, WebKit/Firefox focus correction, R28 lazy layout, R27 CRC32 and all ZIP/JSON/HTML caps and R10 sensitive export permission unchanged.
+- Add reproducible real Chrome file:// PDF scope/scale CI for 1/20/80/700 and 1402-message middle/last windows; synthetic-only, no user data or performance SLA.
+- New separate pinned R30 publisher refuses to overwrite historical tags or release assets.
+
 ## v0.11.5 — R29 (2026-12-03; new release subject to real GitHub PR/main/Release validation)
 - R29 true viewport RED: desktop CSS grid auto row expanded reader detail to 8650px behind a 568px hidden shell; constrain the grid track to minmax(0,1fr) so detail owns scroll without fixed-height waste. Preserve mobile and print modes.
 - R29 WebKit real RED: retained DOM text with focused message offscreen and empty rendered innerText; reveal ONLY focused card and re-align after a bounded frame, preserving all other offscreen lazy layout.

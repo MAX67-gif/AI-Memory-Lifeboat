@@ -1,0 +1,64 @@
+name: R30 synthetic PDF scope and bounded print scale
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  print-scope:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: single
+            viewport: desktop
+          - case: twenty
+            viewport: desktop
+          - case: eighty
+            viewport: desktop
+          - case: seven-hundred
+            viewport: desktop
+          - case: middle-window
+            viewport: desktop
+          - case: middle-window
+            viewport: mobile-emulated
+          - case: last-window
+            viewport: desktop
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate product and source integrity before PDF research
+        run: npm run check
+      - name: Install CI-only browser driver and text extractor
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check playwright==1.56.0
+          if ! command -v pdftotext >/dev/null || ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Generate and verify real Chrome file URL PDF without personal data
+        shell: bash
+        run: |
+          set -euo pipefail
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || printf 'google-chrome')
+          python tools/verify_print_scope_r30.py --case "${{ matrix.case }}" --viewport "${{ matrix.viewport }}" --mode file --chrome "$chrome" --output-dir "$RUNNER_TEMP/aml-r30-${{ matrix.case }}-${{ matrix.viewport }}"
+      - name: Retain raw verdict and environment evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r30-print-${{ matrix.case }}-${{ matrix.viewport }}
+          path: ${{ runner.temp }}/aml-r30-${{ matrix.case }}-${{ matrix.viewport }}/
+          if-no-files-found: warn
