@@ -26,10 +26,10 @@ function collect(rel=''){
 collect();files.sort((a,b)=>a.path.localeCompare(b.path,'en'));
 if(files.length<46)throw Error('TOO_FEW_PUBLIC_FILES');
 const prior=JSON.parse(fs.readFileSync(path.join(root,'PUBLIC_PACKAGE_MANIFEST.json'),'utf8'));
-prior.version='0.11.5-preview-source';prior.date='2026-12-03';
+prior.version='0.11.6-preview-source';prior.date='2026-12-03';
 prior.base_public_main='d41462dbe1b2c97f1448a5deb79f1b945cd7d27b';
 prior.github_publication='EXTERNAL_VERIFICATION_REQUIRED';prior.github_branch_merge='EXTERNAL_VERIFICATION_REQUIRED';
-prior.source='R28 v0.11.4 bounded long-text layout plus R29 proven print-scrolling fix; parser/privacy/capacity contracts retained';
+prior.source='R29 v0.11.5 verified PDF print completeness plus R30 explicit, current-window-only print scope; all parsing and privacy caps retained';
 prior.scope=['R6 bounded ChatGPT JSON and ZIP shards unchanged','R7 bilingual first-task guide (not a full English UI)','R8 pinned release preserved','R9 clear hidden DOM and revoke stale comparison/CRC results preserved', 'R10 explicit local-only content-bearing HTML export confirmation preserved', 'R12 deliberate 16 MiB output cap fails closed without producing oversized HTML'];
 prior.scope.push('R13 explicit current-path text truncation metadata, warnings and conservative comparison');
 prior.scope.push('R14 explicit title truncation metadata and INCONCLUSIVE_TITLE; existing 700-message view cap disclosed at top');
@@ -46,6 +46,7 @@ prior.scope.push('R26 separate synthetic JSON/ZIP boundary/long-task research, n
 prior.scope.push('R27 IEEE CRC32 precomputed table improves checksum hot path, preserving ZIP CRC mismatch rejection and every parser bound');
 prior.scope.push('R28 defer offscreen long-message layout with native content-visibility:auto; retain complete DOM/text, 700-window, explicit sensitive export and print visibility');
 prior.scope.push('R29 remove scroll viewport clipping in user-initiated print, preserve screen CV performance, current-window-only scope, PDF first/last full-text and unselected-title privacy gate');
+prior.scope.push('R30 explicitly label only the currently rendered, retained message window in print PDFs; no full-account or other-branch completeness claim');
 prior.evidence.node_test_target='npm run check';
 prior.evidence.browser='REAL_CHROME_CI_VERIFICATION_REQUIRED; synthetic file:// desktop/mobile; real device and hosted Pages NOT_VERIFIED';
 prior.evidence.real_account_export_tested=false;prior.evidence.external_adoption_confirmed=false;

@@ -1,3 +1,7 @@
+## R30 v0.11.6 | Explicit PDF print scope
+
+Printed PDFs now state the exact retained message window, e.g., 701-1400 of 1402. Only the currently rendered window is printed; no omitted branches, truncated text, attachments or entire-account backup can be inferred. This note is print-only and does not change the screen reader, export consent or parser bounds. Real Chrome synthetic PDF and privacy evidence is specified in [R30 research contract](docs/R30_PRINT_SCALE_RESEARCH_AND_DECISION.md).
+
 ## R29 / v0.11.5 — print clipping fix (verify official release first)
 
 R29 removes the 570px scrolling-viewport clip **only in print media**. Printing may include the selected current message window and other visible page information, but **not the entire archive or hidden branches**; unselected conversation titles in the list are suppressed in print. The screen reader, 700-message window, offline privacy and sensitive HTML export confirmation are unchanged. Real Chrome PDF extraction and Firefox/WebKit evidence are gated separately. See [R29 print and cross-engine contract](docs/R29_PRINT_AND_CROSS_ENGINE_CONTRACT.md).

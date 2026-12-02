@@ -155,3 +155,9 @@
   .conversation-detail .message { content-visibility:visible; contain-intrinsic-size:none; break-inside:auto; }
   .reader-tools { display:none !important; }
 }
+
+/* R30: exactly disclose the currently printed retained branch window; never print hidden ranges as if complete. */
+.print-scope-note{display:none}
+@media print{
+  .conversation-detail .print-scope-note{display:block!important;margin:0 0 12px;padding:8px 11px;border:1px solid #9eacb2;background:#fff;color:#172d37;font-size:11pt;line-height:1.45;break-inside:avoid}
+}
