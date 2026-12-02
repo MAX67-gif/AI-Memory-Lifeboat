@@ -49,3 +49,8 @@
 ## WebKit 第一輪實際跨引擎反證（2026-12-03）
 
 修正 ubuntu-24.04 後，Firefox 兩 viewport SUCCESS；WebKit 已安裝且真正執行原始測試，但回傳 `AssertionError` 空白訊息，原始 GitHub [CI run #46986539033](https://github.com/MAX67-gif/AI-Memory-Lifeboat/actions/runs/46986539033) / job #143841692923 失敗，artifact 的 `failureClass=AssertionError`、`detail=""`。此為**未解決的真實測試 FAIL**，不得歸類為環境缺套件、亦不能以 Chrome PASS 代替。追加 CI-only traceback、固定行號/方法診斷（不記使用者資料）；找出具體 assert 後再做最小修正及獨立重驗。正式版不可提前合併/發布。
+
+
+## R29 WebKit `innerText` vs DOM 原文分離診斷（2026-12-03）
+
+第二次真實 WebKit run #46987341930 的合成匯入、選取及第30則搜尋焦點已通過，失敗在 `assert MARKER in ...last.pre.inner_text()`（原 CI runner 第 78 行，`AssertionError`）。R29 不把此錯誤當成資料毀損，也不宣稱已修好；第三次診斷保持嚴格 FAIL 閘門，額外記錄 `textContentHas`（DOM 原文是否存在）、`innerTextHas`（實際渲染文字是否可見）、焦點、訊息矩形、捲動容器高度與 scrollTop 以及 computed visibility。只有定位 WebKit 行為差異後，才能決定是否需要產品修正；不以 textContent 存在替代可讀性驗收。所有紀錄僅固定 synthetic 標記、長度、數值，沒有原始使用者文字。

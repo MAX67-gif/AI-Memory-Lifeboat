@@ -92,3 +92,9 @@ test('R29 Firefox/WebKit research reports exact red traceback instead of empty A
  assert.match(src,/report\['traceback'\]/);
  assert.match(src,/failureClass/);
 });
+
+test('R29 WebKit separates parsed text from rendered text and includes focus/layout evidence',()=>{
+ const src=fs.readFileSync(path.join(root,'tools/verify_cross_browser_r29.py'),'utf8');
+ for(const k of ['textContentHas','innerTextHas','detailScrollTop','detailClientHeight',
+    'computedVisibility','WEBKIT_RENDERTEXT_NOT_READABLE','PARSED_TEXT_MISSING'])assert.ok(src.includes(k));
+});

@@ -75,7 +75,23 @@ def check_engine(engine: str, inline: bool, executable: str|None = None) -> dict
                 search.fill(MARKER)
                 page.locator('#readerFind').click()
                 assert page.evaluate('document.activeElement?.getAttribute("aria-label")')=='第 30 則訊息'
-                assert MARKER in page.locator('#conversationDetail .message').last.locator('pre').inner_text()
+                last_state=page.evaluate("""(marker) => {
+                    const d=document.getElementById('conversationDetail'),
+                          last=d.querySelector('.message:last-of-type'),pre=last?.querySelector('pre'),
+                          dr=d.getBoundingClientRect(), lr=last?.getBoundingClientRect();
+                    return {nodeCount:d.querySelectorAll('.message').length,
+                      textContentHas:pre?.textContent?.includes(marker)===true,
+                      innerTextHas:pre?.innerText?.includes(marker)===true,
+                      innerTextLength:pre?.innerText?.length||0,
+                      activeLabel:document.activeElement?.getAttribute('aria-label')||null,
+                      lastRect:lr?{top:Math.round(lr.top),bottom:Math.round(lr.bottom)}:null,
+                      detailRect:{top:Math.round(dr.top),bottom:Math.round(dr.bottom)},
+                      detailScrollTop:d.scrollTop,detailScrollHeight:d.scrollHeight,
+                      detailClientHeight:d.clientHeight,
+                      computedVisibility:last?getComputedStyle(last).contentVisibility:null};
+                }""",MARKER)
+                assert last_state['textContentHas'] is True, {'reason':'PARSED_TEXT_MISSING','state':last_state}
+                assert last_state['innerTextHas'] is True, {'reason':'WEBKIT_RENDERTEXT_NOT_READABLE','state':last_state}
                 screen=page.evaluate('''() => ({
                     supports: CSS.supports('content-visibility','auto'),
                     computed: getComputedStyle(document.querySelector('.conversation-detail .message')).contentVisibility,
