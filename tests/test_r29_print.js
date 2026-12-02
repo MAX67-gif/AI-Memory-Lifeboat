@@ -75,3 +75,13 @@ test('R29 CI-only Python bytecode caches are never published into source package
  const manifest=JSON.parse(fs.readFileSync(path.join(root,'PUBLIC_PACKAGE_MANIFEST.json'),'utf8'));
  assert.ok(manifest.files.every(x=>!x.path.includes('__pycache__')&&!x.path.endsWith('.pyc')));
 });
+
+test('R29 browser research and publisher pin supported CI OS and install real PDF extractor',()=>{
+ const wf=fs.readFileSync(path.join(root,'.github/workflows/print-browser-r29.yml'),'utf8');
+ const release=fs.readFileSync(path.join(root,'.github/workflows/release-offline-r29.yml'),'utf8');
+ assert.equal((wf.match(/runs-on: ubuntu-24\.04/g)||[]).length,2);
+ assert.equal((release.match(/runs-on: ubuntu-24\.04/g)||[]).length,1);
+ assert.match(wf,/playwright==1\.56\.0/);
+ assert.match(wf,/sudo apt-get install -y --no-install-recommends poppler-utils/);
+ assert.match(release,/sudo apt-get install -y --no-install-recommends poppler-utils/);
+});

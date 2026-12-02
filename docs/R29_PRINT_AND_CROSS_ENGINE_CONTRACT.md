@@ -38,3 +38,9 @@
 - `RESEARCH_ONLY`：Firefox/WebKit 環境／字型／PDF 變數未能證實 → 保留缺口，不影響已建立的 Chrome 反例。
 - `NO_CHANGE`：700 極端長文若僅出現測試 VM jitter、非重現 → 記錄研究，不臆測修補。
 - `CANCEL`：提議私密上傳、擴容、改 UNKNOWN／取消二次同意、偷偷全檔列印 → 禁止。
+
+## GitHub PR #30 首次 CI 反例及環境修正（2026-12-03）
+
+第一版 HEAD 的 Node 321/321 PASS。新增 workflow 的 Firefox/WebKit 在執行用例前 FAIL：GitHub 的 `ubuntu-latest` 已指向 Ubuntu 26.04，所選 Playwright 1.56.0 對此組合明確回報不支援，並無瀏覽器測試執行；真實 Chrome print job 在操作前也因找不到 `pdftotext` 而 fail。兩者屬於 **ENV_SETUP/UNTESTED**，**不代表**產品列印或跨引擎行為 FAIL／PASS。保留原失敗 Actions run #46986277755。
+
+最小修補：只在 R29 Chrome print、Firefox/WebKit 研究及新 R29 one-time release 工作流程指定 `ubuntu-24.04`；print/release 工作先確認 `pdftotext`，缺少才安裝 `poppler-utils`。Playwright 版本仍固定 1.56.0、沒有改 Chrome/Firefox/WebKit 用例、沒有增加無條件重試，也沒有放鬆 PDF 首末標記或資料隱私驗證。只有修補後 exact head / main 真實成功才會升級狀態。

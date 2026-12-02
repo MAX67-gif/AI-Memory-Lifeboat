@@ -13,7 +13,7 @@ concurrency:
 jobs:
   release:
     if: github.repository == 'MAX67-gif/AI-Memory-Lifeboat' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
@@ -58,6 +58,14 @@ jobs:
         run: |
           chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || printf 'google-chrome')
           node tools/verify_longtext_r28.js --chrome "$chrome" --output-dir "$RUNNER_TEMP/aml-r29-longtext-release"
+      - name: Install bounded PDF text extraction dependency for real Chrome PDF assertion
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
       - name: Verify real Chrome PDF printing and 700 extreme reader regression before publication
         if: steps.gate.outputs.publish == 'true'
         shell: bash
