@@ -1,3 +1,9 @@
+## R29 / v0.11.5 — print clipping fix (verify official release first)
+
+R29 removes the 570px scrolling-viewport clip **only in print media**. Printing may include the selected current message window and other visible page information, but **not the entire archive or hidden branches**; unselected conversation titles in the list are suppressed in print. The screen reader, 700-message window, offline privacy and sensitive HTML export confirmation are unchanged. Real Chrome PDF extraction and Firefox/WebKit evidence are gated separately. See [R29 print and cross-engine contract](docs/R29_PRINT_AND_CROSS_ENGINE_CONTRACT.md).
+
+---
+
 ## R28 v0.11.4 — Long-text reader performance guard (publication-gated)
 
 The browser can stall when laying out hundreds of long, unbroken messages offscreen. R28 adds a scoped CSS progressive enhancement to defer **offscreen layout only**; original message text and all DOM nodes remain intact. Current-path rules, 700-message windows, native find/jump/focus, sensitive HTML confirmation and original size limits are preserved. Unsupported browsers fall back to their existing layout. Print rendering explicitly restores visible content. See [R28 evidence and safety contract](docs/R28_LONGTEXT_RENDER_GUARD.md). Synthetic Chrome testing does not certify human or physical-device behavior; verify the actual v0.11.4 Release before treating this as shipped.

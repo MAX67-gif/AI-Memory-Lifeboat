@@ -1,0 +1,66 @@
+name: R29 synthetic print and extreme reader
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-chrome-print:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm standalone CSP, manifest and all Node regressions
+        run: npm run check
+      - name: Verify printable PDF has first and last message and excludes other private titles
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v pdftotext >/dev/null || { echo 'ENV_BLOCKED: pdftotext unavailable'; exit 1; }
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || printf 'google-chrome')
+          node tools/verify_print_r29.js --chrome "$chrome" --output-dir "$RUNNER_TEMP/aml-r29-print"
+      - name: Preserve synthetic PDF/layout, browser and privacy evidence on every outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r29-chrome-print-and-700-extreme
+          path: ${{ runner.temp }}/aml-r29-print/
+          if-no-files-found: warn
+  cross-engine-research:
+    # Research-only: separate Firefox/WebKit results from release Chrome print gate.
+    # A browser install error is not a product failure or a reason to relax CSP.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install CI-only Playwright engine (not an app dependency)
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.56.0
+          python -m playwright install --with-deps "${{ matrix.engine }}"
+      - name: Verify current-path, fallback print layout, keyboard focus and sensitive export revocation
+        shell: bash
+        run: |
+          python tools/verify_cross_browser_r29.py --engine "${{ matrix.engine }}" --output-dir "$RUNNER_TEMP/aml-r29-${{ matrix.engine }}"
+      - name: Retain raw environment and browser outcome, including failed runs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r29-${{ matrix.engine }}-synthetic-research
+          path: ${{ runner.temp }}/aml-r29-${{ matrix.engine }}/
+          if-no-files-found: warn

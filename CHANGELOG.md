@@ -1,3 +1,10 @@
+## v0.11.5 — R29 (2026-12-03; new release subject to real GitHub PR/main/Release validation)
+
+- Fix reproducible browser print clipping: the selected conversation's final messages were hidden by the old 570px reader scroll viewport, despite R28 `content-visibility:visible` print override. A synthetic PDF contained message #1 but not #20. Print-only CSS releases outer and inner overflow and removes the height cap while hiding unrelated conversation titles and navigation controls. It does not change screen layout, parsed text or the 700-message reader window.
+- Add real Chrome file:// print-to-PDF with extracted first/last sentinel checks, unrelated-title absence, 700 × 8,000-character screen/focus/privacy regression; add synthetic Firefox/WebKit print/fallback research with raw artifacts.
+- Retain all pre-R29 pinned release tags, 128MiB ZIP/64MiB JSON/32-shard/16MiB HTML bounds, conservative UNKNOWN and sensitive HTML second confirmation. PDF/print is a user-invoked browser feature, not a backup/restore promise; it prints only the current selected window and other visible page information.
+- Cross-browser outcomes depend on actual CI artifacts; do not infer physical mobile/Safari or full-account completeness. See `docs/R29_PRINT_AND_CROSS_ENGINE_CONTRACT.md`.
+
 ## v0.11.4 — R28 (2026-11-25; release gated on real GitHub proof)
 
 - Fix a reproduced long-text rendering bottleneck using one scoped, progressive-enhancement CSS rule on message cards: offscreen layout is deferred, **no content removed or truncated**.

@@ -140,3 +140,14 @@
 /* R28: skip expensive layout for offscreen long-text message cards. DOM/text unchanged. */
 .conversation-detail .message{content-visibility:auto;contain-intrinsic-size:auto 160px}
 @media print{.conversation-detail .message{content-visibility:visible}}
+
+
+/* R29: print the current retained message window without scroll-viewport clipping.
+ * No extra messages are loaded; all offline/content consent boundaries remain intact. */
+@media print {
+  .reader { display:block; min-height:0; max-height:none; height:auto; overflow:visible; border:0; }
+  .conversation-list { display:none !important; }
+  .conversation-detail { display:block; height:auto !important; max-height:none !important; overflow:visible !important; padding:0; }
+  .conversation-detail .message { content-visibility:visible; contain-intrinsic-size:none; break-inside:auto; }
+  .reader-tools { display:none !important; }
+}
