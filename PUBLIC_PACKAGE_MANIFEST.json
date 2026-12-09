@@ -515,6 +515,12 @@
       "bytes": 1825
     },
     {
+      "path": "docs/R31_EXTREME_PRINT_RESEARCH.md",
+      "sha256": "61ecbb01632e5b6336b6bc14e12853ead9fd1ac946b146a5f9cc108b0201a2cc",
+      "git_blob_sha1": "4cd47b367fc591a0d71e38ab7abed0dfa55c19e9",
+      "bytes": 2962
+    },
+    {
       "path": "docs/R5_FIRST_RESULT_AND_PILOT_V2.md",
       "sha256": "2807de6c99123ffd177d1be99af1a92cd1ac57c8d69dedc901c019fdeb877c2d",
       "git_blob_sha1": "77ee75ed9683afaf7bf3965636487e8ba10f03a8",
@@ -747,6 +753,12 @@
       "sha256": "52bd515541002f97c2cd54c219bd54f0023a8cd20f46e010d3875979cf8ce9b8",
       "git_blob_sha1": "8662d4305bbc6459820eba37dbf7f9269231eea8",
       "bytes": 2847
+    },
+    {
+      "path": "tests/test_profile_print_r31.py",
+      "sha256": "09058b63942db7b8e5bb193fbd659d1c19bc44b6c35d5e9269d7df583dfe6eb8",
+      "git_blob_sha1": "1dd21db48e06465c0f60d9fe404bcccf2b530f41",
+      "bytes": 2037
     },
     {
       "path": "tests/test_publication.js",
@@ -1023,6 +1035,12 @@
       "sha256": "3b772504531aaa6ee6ddd8375471a79dd567f8eadb305168252798005e246b3e",
       "git_blob_sha1": "b0314b63bf9d6a2b461edee0853a7adfc6ada2a5",
       "bytes": 18028
+    },
+    {
+      "path": "tools/profile_print_r31.py",
+      "sha256": "72175b1ba45c2885adcc98e952a672e34f90c1fe3a52764dfb2eef0706f1a717",
+      "git_blob_sha1": "a90ceb3eccf51b2df5380e0e4a573e0b16318922",
+      "bytes": 10001
     },
     {
       "path": "tools/verify_cross_browser_r29.py",
