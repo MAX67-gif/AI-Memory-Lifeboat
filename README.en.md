@@ -1,3 +1,7 @@
+## R32 v0.11.7 candidate | Explicit print batches
+
+For a reader window over 20 messages, select a numbered 20-message batch and use browser Print. The default remains the full window. Batches affect only print/PDF, not reading, search or confirmed single-conversation HTML. Changing window/conversation or clearing resets the scope; same-window search retains it. PDFs carry private text and are not full backups. A huge individual message may still take time. Candidate only; see [R32 contract](docs/R32_PRINT_BATCH_CONTRACT.md).
+
 ## R30 v0.11.6 | Explicit PDF print scope
 
 Printed PDFs now state the exact retained message window, e.g., 701-1400 of 1402. Only the currently rendered window is printed; no omitted branches, truncated text, attachments or entire-account backup can be inferred. This note is print-only and does not change the screen reader, export consent or parser bounds. Real Chrome synthetic PDF and privacy evidence is specified in [R30 research contract](docs/R30_PRINT_SCALE_RESEARCH_AND_DECISION.md).

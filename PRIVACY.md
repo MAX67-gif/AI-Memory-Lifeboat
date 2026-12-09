@@ -1,3 +1,7 @@
+## R32 print batch privacy
+
+Print/PDF contains selected conversation text. Batch selection is transient numeric UI state only; it never enters the content-free audit, comparison or health reports. Browser Print is user-triggered; saved PDFs and printer/spooler copies cannot be revoked. A batch never expands the selected conversation or current reader window. The existing separate HTML confirmation remains mandatory.
+
 # Privacy｜隱私說明（v0.11.1）
 
 此工具的 JavaScript 在使用者的瀏覽器分頁內處理被主動選入的 ZIP/JSON。程式碼沒有 `fetch`、XHR、WebSocket、登入、分析 SDK、廣告或本專案控制的聊天內容傳輸端點。

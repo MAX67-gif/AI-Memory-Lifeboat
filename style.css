@@ -161,3 +161,13 @@
 @media print{
   .conversation-detail .print-scope-note{display:block!important;margin:0 0 12px;padding:8px 11px;border:1px solid #9eacb2;background:#fff;color:#172d37;font-size:11pt;line-height:1.45;break-inside:avoid}
 }
+
+/* R32: explicit opt-in print batches; never hide messages on screen. */
+.print-range-tools{display:grid;gap:6px;margin:8px 0 12px;padding:10px;border:1px solid #c6d5db;border-radius:8px}
+.print-range-tools label{font-weight:650;font-size:.9rem}
+.print-range-tools select{max-width:100%;font:inherit}
+.print-range-tools p{margin:0}
+@media print{
+  .print-range-tools{display:none!important}
+  .conversation-detail .message[data-print-excluded="true"]{display:none!important}
+}
