@@ -1,0 +1,79 @@
+name: R31 bounded extreme synthetic PDF research
+on:
+  pull_request:
+    paths:
+      - 'tools/profile_print_r31.py'
+      - 'tests/test_profile_print_r31.py'
+      - '.github/workflows/print-research-r31.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: smoke-pdf
+            messages: 20
+            stage: pdf
+            repeats: 3
+            pdf_timeout: 60
+          - case: extreme-preflight
+            messages: 700
+            stage: preflight
+            repeats: 1
+            pdf_timeout: 60
+          - case: extreme-pdf
+            messages: 700
+            stage: pdf
+            repeats: 1
+            pdf_timeout: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify frozen runtime and pure research tests
+        run: |
+          npm run check
+          python -m unittest discover -s tests -p test_profile_print_r31.py
+      - name: Install CI-only tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check playwright==1.56.0
+          if ! command -v pdftotext >/dev/null || ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Run bounded actual file URL research
+        shell: bash
+        env:
+          CASE: ${{ matrix.case }}
+          MESSAGES: ${{ matrix.messages }}
+          STAGE: ${{ matrix.stage }}
+          REPEATS: ${{ matrix.repeats }}
+          PDF_TIMEOUT: ${{ matrix.pdf_timeout }}
+        run: |
+          set -euo pipefail
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)
+          out="$RUNNER_TEMP/aml-r31-$CASE"
+          mkdir -p "$out"
+          for i in $(seq 1 "$REPEATS"); do
+            timeout --kill-after=10s 390s python tools/profile_print_r31.py --messages "$MESSAGES" --chars 8000 --mode file --stage "$STAGE" --chrome "$chrome" --pdf-timeout "$PDF_TIMEOUT" --output "$out/run-$i.json" 2>&1 | tee "$out/run-$i.log"
+          done
+      - name: Preserve evidence including incomplete and failed attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r31-${{ matrix.case }}
+          path: ${{ runner.temp }}/aml-r31-${{ matrix.case }}/
+          if-no-files-found: warn
