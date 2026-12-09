@@ -1,3 +1,7 @@
+## R32 print batch boundary
+
+Only an explicit numeric batch in the displayed reader window can narrow print output. Stale controls are invalidated on re-render/clear; no network, storage or auto-print is introduced. CSS excludes out-of-batch message nodes only for print. The exact scope label is mandatory; no PDF completeness, latency or account recovery guarantee.
+
 # Security Policy｜安全政策
 
 **v0.11.1 Preview**：這是本機匯出內容閱讀工具，並非數位鑑識、帳戶備份完整性或惡意 ZIP 清除服務。

@@ -1,0 +1,45 @@
+name: R32 explicit print batches on real file URL
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  print-batches:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm run check
+      - name: Install synthetic-only test tooling
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.56.0
+          if ! command -v pdftotext >/dev/null || ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Verify actual selected-range PDFs and state transitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          chrome=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)
+          out="$RUNNER_TEMP/aml-r32-print"
+          mkdir -p "$out"
+          timeout --kill-after=10s 330s python tools/verify_print_batches_r32.py --mode file --chrome "$chrome" --output "$out/report.json" 2>&1 | tee "$out/run.log"
+      - name: Preserve raw outcome
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r32-print-batches
+          path: ${{ runner.temp }}/aml-r32-print/
+          if-no-files-found: warn

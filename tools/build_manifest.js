@@ -26,10 +26,10 @@ function collect(rel=''){
 collect();files.sort((a,b)=>a.path.localeCompare(b.path,'en'));
 if(files.length<46)throw Error('TOO_FEW_PUBLIC_FILES');
 const prior=JSON.parse(fs.readFileSync(path.join(root,'PUBLIC_PACKAGE_MANIFEST.json'),'utf8'));
-prior.version='0.11.6-preview-source';prior.date='2026-12-03';
-prior.base_public_main='d41462dbe1b2c97f1448a5deb79f1b945cd7d27b';
+prior.version='0.11.7-preview-source';prior.date='2026-12-09';
+prior.base_public_main='7222c6b09d3e56c610d1a989108afe08597ef9fc';
 prior.github_publication='EXTERNAL_VERIFICATION_REQUIRED';prior.github_branch_merge='EXTERNAL_VERIFICATION_REQUIRED';
-prior.source='R29 v0.11.5 verified PDF print completeness plus R30 explicit, current-window-only print scope; all parsing and privacy caps retained';
+prior.source='R30 v0.11.6 plus R32 explicit print-only batches; R31 whole-window timeout retained as research evidence; no parser or privacy cap changes';
 prior.scope=['R6 bounded ChatGPT JSON and ZIP shards unchanged','R7 bilingual first-task guide (not a full English UI)','R8 pinned release preserved','R9 clear hidden DOM and revoke stale comparison/CRC results preserved', 'R10 explicit local-only content-bearing HTML export confirmation preserved', 'R12 deliberate 16 MiB output cap fails closed without producing oversized HTML'];
 prior.scope.push('R13 explicit current-path text truncation metadata, warnings and conservative comparison');
 prior.scope.push('R14 explicit title truncation metadata and INCONCLUSIVE_TITLE; existing 700-message view cap disclosed at top');
@@ -47,6 +47,7 @@ prior.scope.push('R27 IEEE CRC32 precomputed table improves checksum hot path, p
 prior.scope.push('R28 defer offscreen long-message layout with native content-visibility:auto; retain complete DOM/text, 700-window, explicit sensitive export and print visibility');
 prior.scope.push('R29 remove scroll viewport clipping in user-initiated print, preserve screen CV performance, current-window-only scope, PDF first/last full-text and unselected-title privacy gate');
 prior.scope.push('R30 explicitly label only the currently rendered, retained message window in print PDFs; no full-account or other-branch completeness claim');
+prior.scope.push('R32 explicit opt-in 20-message print batches with current-window default, numeric scope and state reset; no screen/export changes');
 prior.evidence.node_test_target='npm run check';
 prior.evidence.browser='REAL_CHROME_CI_VERIFICATION_REQUIRED; synthetic file:// desktop/mobile; real device and hosted Pages NOT_VERIFIED';
 prior.evidence.real_account_export_tested=false;prior.evidence.external_adoption_confirmed=false;

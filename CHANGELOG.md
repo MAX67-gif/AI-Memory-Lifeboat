@@ -1,3 +1,9 @@
+## v0.11.7 — R32 candidate (2026-12-09; not released)
+
+- Add explicit 20-message print-only batches within the current retained reader window; default full window preserved.
+- Keep screen content, search, consent, parser and all capacity bounds unchanged.
+- Preserve R31 whole-window timeout evidence; validate actual selected-range PDF markers before release.
+
 ## v0.11.6 — R30 (2026-12-03; official GitHub Release and CI required)
 
 - Explicitly disclose the retained CURRENT message-window range in printed PDFs: first/last/total indices and excluded other windows, branches, truncated text, attachments. The disclosure is hidden in normal screen reading.
